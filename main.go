@@ -19,8 +19,13 @@ func main() {
 	if len(os.Args) < 2 {
 		obsluzBlad(nil, "Nie podano argumentu! (Nie załączono pliku)")
 	}
-	sciezkaZdjecia := os.Args[1]
 
+	for _, sciezka := range os.Args[1:] {
+		pic2pdf(sciezka)
+	}
+}
+
+func pic2pdf(sciezkaZdjecia string) {
 	plik, err := os.Open(sciezkaZdjecia)
 	if err != nil {
 		obsluzBlad(err, "Nie udało się otworzyć pliku!")
